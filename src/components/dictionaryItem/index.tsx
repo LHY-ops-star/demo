@@ -114,7 +114,7 @@ const typeManage = (props: props) => {
           id: record.id,
           status: 0,
         });
-        res();
+        search()
       },
     });
   };
@@ -131,7 +131,7 @@ const typeManage = (props: props) => {
           id: record.id,
           status: 1,
         });
-        res();
+        search()
       },
     });
   };

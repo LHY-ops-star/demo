@@ -18,6 +18,7 @@ import {
 } from 'antd';
 import { useEffect, useState } from 'react';
 
+
 interface UserData {
   username: string;
   realName: string;
@@ -45,7 +46,7 @@ const personnel = () => {
   // 当页面挂载时，获取数据源
   useEffect(() => {
     getData();
-  });
+  },[]);
   // 定义表格列字段配置
   const columns = [
     {
@@ -154,6 +155,7 @@ const personnel = () => {
       };
       await addUser(userData);
       // await getData(); // 刷新数据
+      
       const newData = [...dataSource];
       newData.push(userData);
       setDataSource(newData);
@@ -170,7 +172,7 @@ const personnel = () => {
         status: values.pStatus,
       };
       await updateUser(userData);
-      getData();
+      query();
       setVisible(false);
     }
   };
@@ -188,7 +190,7 @@ const personnel = () => {
           id: record.id,
           status: record.status === 1 ? 0 : 1,
         });
-        getData();
+        query();
       },
     });
   };

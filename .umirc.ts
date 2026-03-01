@@ -53,7 +53,8 @@ export default defineConfig({
   ],
     proxy: {
       '/api': {
-        target: 'http://10.62.117.160:8080',
+        // target: 'http://10.62.117.160:8080',
+        target:'http://localhost:8080',
         changeOrigin: true,
         pathRewrite: { '^/api': '/api/v1' }, 
       },
