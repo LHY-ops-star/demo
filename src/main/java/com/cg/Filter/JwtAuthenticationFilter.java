@@ -26,7 +26,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        // 获取请求头中的token
+        // 获取请求头中的token 123
         String token = request.getHeader("Authorization");
 
         if (token != null && !token.isEmpty()) {
