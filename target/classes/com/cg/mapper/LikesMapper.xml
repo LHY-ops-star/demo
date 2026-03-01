@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cg.mapper.LikesMapper">
+
+    <resultMap id="BaseResultMap" type="com.cg.pojo.Likes">
+            <id property="userId" column="user_id" />
+            <id property="articleId" column="article_id" />
+            <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        user_id,article_id,created_at
+    </sql>
+</mapper>

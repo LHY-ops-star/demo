@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cg.mapper.CommentsMapper">
+
+    <resultMap id="BaseResultMap" type="com.cg.pojo.Comments">
+            <id property="id" column="id" />
+            <result property="articleId" column="article_id" />
+            <result property="userId" column="user_id" />
+            <result property="content" column="content" />
+            <result property="parentId" column="parent_id" />
+            <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,article_id,user_id,content,parent_id,created_at
+    </sql>
+<!--查询评论列表-->
+    <select id="getComment" resultType="com.cg.pojo.Comments">
+        SELECT
+            c.id,
+            c.article_id,
+            a.title,
+            c.content,
+            c.parent_id,
+            c.created_at
+        FROM
+            comments c
+                INNER JOIN
+            articles a ON c.article_id = a.id
+        WHERE
+            c.user_id = #{id}
+    </select>
+
+    <!--根据条件查询评论列表-->
+    <select id="getByIdStatusArticle" resultType="com.cg.pojo.Comments">
+        SELECT
+            c.id,
+            a.title,
+            c.content,
+            c.parent_id,
+            c.created_at
+        FROM
+            comments c
+                INNER JOIN
+            articles a ON c.article_id = a.id
+        WHERE
+            c.user_id = #{id}                         -- 替换为具体用户ID，例如 2
+        <if test="title != null and title != ''">
+              AND a.title LIKE ('%${title}%')
+          </if>
+    </select>
+</mapper>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f7fae4f9-f666-4a9d-9023-3557291724bc" name="更改" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="localRepository" value="D:\apache-maven-3.9.9\mvn_resp" />
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+        <option name="userSettingsFile" value="D:\apache-maven-3.9.9\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="MavenRunner">
+    <option name="jreName" value="1.8" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="36skYdzxh9PrAEjP2ChLLl242K3" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.blog [clean].executor&quot;: &quot;Run&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BlogApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.BlogApplication.executor&quot;: &quot;Run&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.cg" />
+      <recent name="" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.cg.pojo" />
+      <recent name="com.cg.utils" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="BlogApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="blog" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.cg.BlogApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cg.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Spring Boot.BlogApplication (1)" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-125ca727e0f0-intellij.indexing.shared.core-IU-243.24978.46" />
+        <option value="bundled-js-predefined-d6986cc7102b-76f8388c3a79-JavaScript-IU-243.24978.46" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="f7fae4f9-f666-4a9d-9023-3557291724bc" name="更改" comment="" />
+      <created>1765802716058</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1765802716058</updated>
+      <workItem from="1765802717083" duration="8167000" />
+      <workItem from="1765897404552" duration="687000" />
+      <workItem from="1765930126330" duration="2516000" />
+      <workItem from="1765949888108" duration="6794000" />
+      <workItem from="1765973859969" duration="8185000" />
+      <workItem from="1765982514616" duration="2125000" />
+      <workItem from="1766016290716" duration="3885000" />
+      <workItem from="1766031090265" duration="1175000" />
+      <workItem from="1766044281175" duration="6612000" />
+      <workItem from="1766062097283" duration="7375000" />
+      <workItem from="1766070078054" duration="4691000" />
+      <workItem from="1766107086852" duration="32348000" />
+      <workItem from="1766210816855" duration="683000" />
+      <workItem from="1766391479063" duration="2024000" />
+      <workItem from="1766461930154" duration="2527000" />
+      <workItem from="1766479362947" duration="5161000" />
+      <workItem from="1766535655613" duration="10000" />
+      <workItem from="1766622253601" duration="182000" />
+      <workItem from="1766623266295" duration="1418000" />
+      <workItem from="1766633959917" duration="44000" />
+      <workItem from="1766636289447" duration="4000" />
+      <workItem from="1766651049506" duration="12000" />
+      <workItem from="1766651782063" duration="1749000" />
+      <workItem from="1766727796171" duration="3000" />
+      <workItem from="1766985897147" duration="1233000" />
+      <workItem from="1767008727662" duration="2000" />
+      <workItem from="1767009521033" duration="2000" />
+      <workItem from="1767088706930" duration="126000" />
+      <workItem from="1767091433247" duration="3000" />
+      <workItem from="1767243612232" duration="2000" />
+      <workItem from="1768220762274" duration="686000" />
+      <workItem from="1768222645688" duration="29000" />
+      <workItem from="1768226980831" duration="4000" />
+      <workItem from="1768270321135" duration="1380000" />
+      <workItem from="1768282348052" duration="687000" />
+      <workItem from="1768286931259" duration="806000" />
+      <workItem from="1768293378388" duration="1432000" />
+      <workItem from="1768308664682" duration="293000" />
+      <workItem from="1768309659215" duration="2000" />
+      <workItem from="1768361420871" duration="1000" />
+      <workItem from="1768375469716" duration="38000" />
+      <workItem from="1768379262237" duration="169000" />
+      <workItem from="1768444085097" duration="1427000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

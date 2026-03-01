@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cg.mapper.ArticlesMapper">
+
+    <resultMap id="BaseResultMap" type="com.cg.pojo.Articles">
+            <id property="id" column="id" />
+            <result property="title" column="title" />
+            <result property="content" column="content" />
+            <result property="categoryId" column="category_id" />
+            <result property="authorId" column="author_id" />
+            <result property="status" column="status" />
+            <result property="viewCount" column="view_count" />
+            <result property="likeCount" column="like_count" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,title,content,category_id,author_id,status,
+        view_count,like_count,created_at,updated_at
+    </sql>
+    <select id="getList" resultType="com.cg.pojo.Articles">
+        SELECT
+        a.id,          -- 文章ID
+        a.title,                     -- 文章标题
+        a.content,                   -- 文章内容
+        c.name,     -- 分类名称
+        c.id as categoryId,         -- 分类ID（保留，可选）
+        u.username,   -- 作者用户名
+        a.status,                    -- 文章状态（0=待审核,1=已发布,-1=拒绝）
+        a.view_count,                -- 点击量
+        a.like_count,                -- 点赞量
+        COALESCE(cm.comment_count, 0) AS count,  -- 评论数量（无评论则显示0）
+        a.created_at,                -- 创建时间
+        a.updated_at                 -- 最后更新时间
+        FROM articles a
+        -- 关联分类表：获取分类名称
+        LEFT JOIN categories c ON a.category_id = c.id
+        -- 关联用户表：获取作者用户名
+        LEFT JOIN users u ON a.author_id = u.id
+        -- 关联评论统计表：计算每个文章的评论数
+        LEFT JOIN (
+        -- 子查询：按文章ID分组统计评论数
+        SELECT article_id, COUNT(id) AS comment_count
+        FROM comments
+        GROUP BY article_id
+        ) cm ON a.id = cm.article_id
+        -- 仅查询已发布的文章
+        <where>
+            a.`status`=1
+        </where>
+    </select>
+
+    <select id="getListByCategory" resultType="com.cg.pojo.Articles">
+        SELECT
+            a.id,          -- 文章ID
+            a.title,                     -- 文章标题
+            a.content,                   -- 文章内容
+            c.id as categoryId,         -- 分类ID（保留，可选）
+            c.name,     -- 分类名称（核心：替代分类ID显示）
+            u.username,   -- 作者用户名
+            a.status,                    -- 文章状态（仅查已发布=1）
+            a.view_count,                -- 点击量
+            a.like_count,                -- 点赞量
+            COALESCE(cm.comment_count, 0) AS count,  -- 评论数（无评论则为0）
+            a.created_at,                -- 文章创建时间
+            a.updated_at                 -- 文章最后更新时间
+        FROM articles a
+-- 关联分类表：根据分类ID匹配分类名称
+                 INNER JOIN categories c ON a.category_id = c.id
+-- 关联用户表：匹配作者用户名
+                 LEFT JOIN users u ON a.author_id = u.id
+-- 关联评论统计表：统计每篇文章的评论数
+                 LEFT JOIN (
+            SELECT article_id, COUNT(id) AS comment_count
+            FROM comments
+            GROUP BY article_id
+        ) cm ON a.id = cm.article_id
+-- 筛选条件：指定分类ID + 仅已发布文章
+        WHERE c.id = #{categoryId}
+          AND a.status = 1
+-- 可选：按创建时间倒序（最新文章在前）
+        ORDER BY a.created_at DESC;
+    </select>
+
+    <select id="getById" resultType="com.cg.pojo.Articles">
+        SELECT
+            a.id,          -- 文章ID
+            a.title,                     -- 文章标题
+            a.content,                   -- 文章内容
+            c.id as categoryId,         -- 分类ID（保留，可选）
+            c.name,     -- 分类名称（核心：替代分类ID显示）
+            u.username,   -- 作者用户名
+            a.status,                    -- 文章状态（仅查已发布=1）
+            a.view_count,                -- 点击量
+            a.like_count,                -- 点赞量
+            COALESCE(cm.comment_count, 0) AS count,  -- 评论数（无评论则为0）
+            a.created_at,                -- 文章创建时间
+            a.updated_at                 -- 文章最后更新时间
+        FROM articles a
+-- 关联分类表：根据分类ID匹配分类名称
+            INNER JOIN categories c ON a.category_id = c.id
+-- 关联用户表：匹配作者用户名
+            LEFT JOIN users u ON a.author_id = u.id
+-- 关联评论统计表：统计每篇文章的评论数
+            LEFT JOIN (
+            SELECT article_id, COUNT(id) AS comment_count
+            FROM comments
+            GROUP BY article_id
+            ) cm ON a.id = cm.article_id
+-- 筛选条件：指定分类ID + 仅已发布文章
+        WHERE a.id=#{id}
+          AND a.status = 1
+    </select>
+    
+    <!--查询该文章下的评论-->
+    <select id="getComments" resultType="com.cg.pojo.Comments">
+        -- 替换 ? 为具体的文章ID（如1、2、3）
+        SELECT
+            cm.id,          -- 评论ID
+            cm.content,                   -- 评论内容
+            u.username, -- 评论者用户名（替代user_id）
+            cm.parent_id,                 -- 父评论ID（NULL=一级评论，非NULL=回复）
+            cm.created_at                -- 评论时间
+        FROM comments cm
+-- 关联用户表：获取评论者名称
+                 LEFT JOIN users u ON cm.user_id = u.id
+-- 筛选指定文章的评论
+        WHERE cm.article_id = #{id}
+-- 可选：按评论时间正序排列（先评论的在前）
+        ORDER BY cm.created_at ASC;
+    </select>
+    <!--获取用户下的所有文章-->
+    <select id="getAllArticle" resultType="com.cg.pojo.Articles">
+        SELECT
+            a.id,          -- 文章ID
+            a.title,                     -- 文章标题
+            a.content,                   -- 文章内容
+            c.id as categoryId,         -- 分类ID（保留，可选）
+            c.name,     -- 分类名称（核心：替代分类ID显示）
+            u.username,   -- 作者用户名
+            a.status,                    -- 文章状态（仅查已发布=1）
+            a.view_count,                -- 点击量
+            a.like_count,                -- 点赞量
+            COALESCE(cm.comment_count, 0) AS count,  -- 评论数（无评论则为0）
+            a.created_at,                -- 文章创建时间
+            a.updated_at                 -- 文章最后更新时间
+        FROM articles a
+-- 关联分类表：根据分类ID匹配分类名称
+            INNER JOIN categories c ON a.category_id = c.id
+-- 关联用户表：匹配作者用户名
+            LEFT JOIN users u ON a.author_id = u.id
+-- 关联评论统计表：统计每篇文章的评论数
+            LEFT JOIN (
+            SELECT article_id, COUNT(id) AS comment_count
+            FROM comments
+            GROUP BY article_id
+            ) cm ON a.id = cm.article_id
+        WHERE a.author_id = #{id}
+    </select>
+
+    <!--根据用户id，文章分类id，状态查询-->
+    <select id="getByIdStatusArticle" resultType="com.cg.pojo.Articles">
+        SELECT
+            a.id,          -- 文章ID
+            a.title,                     -- 文章标题
+            a.content,                   -- 文章内容
+            c.id as categoryId,         -- 分类ID（保留，可选）
+            c.name,     -- 分类名称（核心：替代分类ID显示）
+            u.username,   -- 作者用户名
+            a.status,                    -- 文章状态（仅查已发布=1）
+            a.view_count,                -- 点击量
+            a.like_count,                -- 点赞量
+            COALESCE(cm.comment_count, 0) AS count,  -- 评论数（无评论则为0）
+            a.created_at,                -- 文章创建时间
+            a.updated_at                 -- 文章最后更新时间
+        FROM articles a
+-- 关联分类表：根据分类ID匹配分类名称
+            INNER JOIN categories c ON a.category_id = c.id
+-- 关联用户表：匹配作者用户名
+            LEFT JOIN users u ON a.author_id = u.id
+-- 关联评论统计表：统计每篇文章的评论数
+            LEFT JOIN (
+            SELECT article_id, COUNT(id) AS comment_count
+            FROM comments
+            GROUP BY article_id
+            ) cm ON a.id = cm.article_id
+-- 筛选条件：指定分类ID + 仅已发布文章
+        WHERE
+            a.author_id = #{userId}
+        <if test="id != null">
+            c.id = #{id}
+        </if>
+        <if test="status != null">
+           AND a.status = #{status}
+        </if>
+    </select>
+
+    <!--获取全部文章-->
+    <select id="getAllList" resultType="com.cg.pojo.Articles">
+        SELECT
+            a.id,          -- 文章ID
+            a.title,                     -- 文章标题
+            a.content,                   -- 文章内容
+            c.id as categoryId,         -- 分类ID（保留，可选）
+            c.name,     -- 分类名称（核心：替代分类ID显示）
+            a.author_id,
+            u.username,   -- 作者用户名
+            a.status,                    -- 文章状态（仅查已发布=1）
+            a.view_count,                -- 点击量
+            a.like_count,                -- 点赞量
+            COALESCE(cm.comment_count, 0) AS count,  -- 评论数（无评论则为0）
+            a.created_at,                -- 文章创建时间
+            a.updated_at                 -- 文章最后更新时间
+        FROM articles a
+-- 关联分类表：根据分类ID匹配分类名称
+            INNER JOIN categories c ON a.category_id = c.id
+-- 关联用户表：匹配作者用户名
+            LEFT JOIN users u ON a.author_id = u.id
+-- 关联评论统计表：统计每篇文章的评论数
+            LEFT JOIN (
+            SELECT article_id, COUNT(id) AS comment_count
+            FROM comments
+            GROUP BY article_id
+            ) cm ON a.id = cm.article_id
+        WHERE
+            a.status = 0
+    </select>
+    <!--根据条件查询文章信息-->
+    <select id="getByIfList" resultType="com.cg.pojo.Articles">
+            SELECT
+            a.id,
+            a.title,
+            a.content,
+            a.category_id,
+            c.name,
+            a.author_id,
+            a.status,
+            a.view_count,
+            a.like_count,
+            a.created_at,
+            a.updated_at,
+            u.username
+            FROM articles a
+            LEFT JOIN users u ON a.author_id = u.id
+            INNER JOIN categories c ON a.category_id = c.id
+            <where>
+                a.status = 0
+                <if test="title != null and title != ''">
+                    AND a.title LIKE CONCAT('%', #{title}, '%')
+                </if>
+                <if test="username != null and username != ''">
+                    AND u.username LIKE CONCAT('%', #{username}, '%')
+                </if>
+            </where>
+    </select>
+</mapper>
